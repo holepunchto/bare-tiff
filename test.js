@@ -91,6 +91,15 @@ test('encode rejects buffer smaller than dimensions', (t) => {
   )
 })
 
+test('encode accepts pixel data in a wider typed array', (t) => {
+  const data = Uint8Array.from({ length: 2 * 2 * 4 }, (_, i) => i * 16)
+
+  t.alike(
+    tiff.encode({ width: 2, height: 2, data: new Uint32Array(data.buffer) }),
+    tiff.encode({ width: 2, height: 2, data })
+  )
+})
+
 test('decode throws when a strip points outside the file', (t) => {
   // Opens cleanly - every required tag is there - but StripOffsets sends
   // libtiff past the end of the buffer, so it fails while reading pixels.
